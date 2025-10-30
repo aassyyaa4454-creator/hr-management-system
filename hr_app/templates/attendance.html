@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}الحضور{% endblock %}
+
+{% block content %}
+<h2>تسجيل الحضور</h2>
+<div class="mt-3">
+    {% if attendance.check_in %}
+        <p>تسجيل الدخول: {{ attendance.check_in }}</p>
+    {% else %}
+        <form method="post" class="mb-2">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="check_in">
+            <button type="submit" class="btn btn-success">تسجيل الدخول</button>
+        </form>
+    {% endif %}
+
+    {% if attendance.check_out %}
+        <p>تسجيل الخروج: {{ attendance.check_out }}</p>
+        <p>عدد ساعات العمل: {{ attendance.hours_worked }} ساعة</p>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="check_out">
+            <button type="submit" class="btn btn-danger">تسجيل الخروج</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

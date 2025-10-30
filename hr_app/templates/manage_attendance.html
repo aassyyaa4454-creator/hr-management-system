@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}إدارة الحضور{% endblock %}
+
+{% block content %}
+<h2>إدارة الحضور</h2>
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>الموظف</th>
+            <th>التاريخ</th>
+            <th>تسجيل الدخول</th>
+            <th>تسجيل الخروج</th>
+            <th>عدد ساعات العمل</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for att in attendances %}
+        <tr>
+            <td>{{ att.employee.user.username }}</td>
+            <td>{{ att.date }}</td>
+            <td>{{ att.check_in }}</td>
+            <td>{{ att.check_out }}</td>
+            <td>{{ att.hours_worked }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

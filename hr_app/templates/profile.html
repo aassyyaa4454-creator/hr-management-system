@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}تحديث الملف الشخصي{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">تحديث الملف الشخصي</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- صورة الموظف -->
+                        <div class="mb-3 text-center">
+                            {% if profile.photo %}
+                                <img src="{{ profile.photo.url }}" alt="Profile Photo" class="rounded-circle" width="120" height="120">
+                            {% else %}
+                                <img src="https://via.placeholder.com/120" alt="Profile Photo" class="rounded-circle">
+                            {% endif %}
+                        </div>
+                        <div class="mb-3">
+                            <label for="photo" class="form-label">تغيير الصورة</label>
+                            <input type="file" class="form-control" id="photo" name="photo">
+                        </div>
+
+                        <!-- الاسم -->
+                        <div class="mb-3">
+                            <label class="form-label">اسم المستخدم</label>
+                            <input type="text" class="form-control" value="{{ request.user.username }}" readonly>
+                        </div>
+
+                        <!-- البريد الإلكتروني -->
+                        <div class="mb-3">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" value="{{ request.user.email }}" readonly>
+                        </div>
+
+                        <!-- الهاتف -->
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">رقم الهاتف</label>
+                            <input type="text" class="form-control" id="phone" name="phone" value="{{ profile.phone }}">
+                        </div>
+
+                        <!-- المؤهل -->
+                        <div class="mb-3">
+                            <label for="qualification" class="form-label">المؤهل</label>
+                            <input type="text" class="form-control" id="qualification" name="qualification" value="{{ profile.qualification }}">
+                        </div>
+
+                        <!-- العنوان -->
+                        <div class="mb-3">
+                            <label for="address" class="form-label">العنوان</label>
+                            <textarea class="form-control" id="address" name="address" rows="2">{{ profile.address }}</textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">حفظ التعديلات</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
